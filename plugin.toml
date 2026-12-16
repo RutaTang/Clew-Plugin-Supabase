@@ -1,0 +1,96 @@
+[plugin]
+id = "supabase"
+name = "Supabase"
+version = "0.1.0"
+description = "See who can reach each Supabase table, which code uses it, and how the project runs."
+permissions = ["read", "network"]
+
+[[command]]
+id = "overview"
+title = "Supabase"
+icon = "database"
+
+[[command]]
+id = "live"
+title = "Supabase Live"
+translations = { zh = "Supabase 实时", fr = "Supabase en direct", ja = "Supabase ライブ", ko = "Supabase 라이브" }
+
+[[connection]]
+id = "supabase"
+title = "Supabase"
+address = "https://api.supabase.com"
+token = "https://supabase.com/dashboard/account/tokens"
+description = "Give the token this project only, and read-only access to what Clew shows: project settings, logs, usage analytics, advisors, edge functions and the database."
+get = [
+  "/v1/projects",
+  "/v1/projects/*/health",
+  "/v1/projects/*/functions",
+  "/v1/projects/*/analytics/endpoints/logs",
+  "/v1/projects/*/analytics/endpoints/usage.api-counts",
+  "/v1/projects/*/advisors/security",
+  "/v1/projects/*/advisors/performance",
+]
+post = ["/v1/projects/*/database/query/read-only"]
+
+[connection.translations.zh]
+description = "只给令牌这一个项目，并且只给 Clew 要显示的内容的只读权限：项目设置、日志、用量分析、顾问、边缘函数和数据库。"
+
+[connection.translations.fr]
+description = "Donnez au jeton ce seul projet, et la lecture seule de ce que Clew affiche : paramètres du projet, journaux, statistiques d'utilisation, conseillers, fonctions Edge et base de données."
+
+[connection.translations.ja]
+description = "トークンにはこのプロジェクトだけを許可し、Clew が表示するもの（プロジェクト設定、ログ、使用状況の分析、アドバイザー、Edge Functions、データベース）の読み取り専用の権限だけを与えてください。"
+
+[connection.translations.ko]
+description = "토큰에는 이 프로젝트만 허용하고, Clew가 보여 주는 항목(프로젝트 설정, 로그, 사용량 분석, 어드바이저, Edge Functions, 데이터베이스)의 읽기 전용 권한만 주세요."
+
+[[connection]]
+id = "own"
+title = "Self-Hosted Supabase"
+header = "apikey"
+description = "Its address and its secret key: SERVICE_ROLE_KEY in its .env file, or the one that `supabase status` shows on this computer. That key can do everything; Clew only reads with it."
+get = [
+  "/pg/schemas",
+  "/pg/tables",
+  "/pg/views",
+  "/pg/materialized-views",
+  "/pg/policies",
+  "/pg/functions",
+  "/pg/extensions",
+  "/storage/v1/bucket",
+  "/auth/v1/health",
+  "/rest/v1/*",
+]
+
+[connection.translations.zh]
+title = "自托管的 Supabase"
+description = "它的地址和密钥：.env 文件里的 SERVICE_ROLE_KEY，或者本机上 `supabase status` 显示的那个。这个密钥可以做任何事；Clew 只用它来读取。"
+
+[connection.translations.fr]
+title = "Supabase auto-hébergé"
+description = "Son adresse et sa clé secrète : SERVICE_ROLE_KEY dans son fichier .env, ou celle qu'affiche `supabase status` sur cet ordinateur. Cette clé permet de tout faire ; Clew s'en sert seulement pour lire."
+
+[connection.translations.ja]
+title = "セルフホストの Supabase"
+description = "アドレスとシークレットキー：.env ファイルの SERVICE_ROLE_KEY、またはこのコンピューターで `supabase status` が表示するもの。このキーでは何でもできますが、Clew は読み取りにしか使いません。"
+
+[connection.translations.ko]
+title = "셀프 호스팅 Supabase"
+description = "주소와 비밀 키: .env 파일의 SERVICE_ROLE_KEY 또는 이 컴퓨터에서 `supabase status`가 보여 주는 키. 이 키로는 무엇이든 할 수 있지만 Clew는 읽는 데만 씁니다."
+
+[[view]]
+id = "supabase"
+title = "Supabase"
+icon = "database"
+
+[plugin.translations.zh]
+description = "查看谁能访问每个 Supabase 表、哪些代码在使用它，以及项目的运行情况。"
+
+[plugin.translations.fr]
+description = "Voir qui peut accéder à chaque table Supabase, quel code l'utilise et comment le projet tourne."
+
+[plugin.translations.ja]
+description = "Supabase の各テーブルに誰がアクセスできるか、どのコードが使っているか、プロジェクトの稼働状況を確認できます。"
+
+[plugin.translations.ko]
+description = "각 Supabase 테이블에 누가 접근할 수 있고 어떤 코드가 사용하는지, 프로젝트가 어떻게 돌아가는지 확인합니다."

@@ -1,0 +1,13 @@
+# The plugin's own tests, run on this computer rather than in Clew:
+#
+#     cargo test --manifest-path tests/Cargo.toml
+[package]
+name = "supabase-tests"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[workspace]
